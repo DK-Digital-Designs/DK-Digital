@@ -1,139 +1,135 @@
 import './styles/main.css';
 import { initForms } from './scripts/forms';
-const root = document.documentElement;
 
-function setTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    localStorage.setItem("dk_theme", theme);
-    const icon = document.querySelector(".theme-icon");
-    if (icon) icon.textContent = theme === "light" ? "☾" : "☀";
-}
-
-function initTheme() {
-    const saved = localStorage.getItem("dk_theme");
-    if (saved === "light" || saved === "dark") return setTheme(saved);
-
-    // default: follow system preference
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setTheme(prefersDark ? "dark" : "light");
-}
-
-function initProgressBar() {
-    const bar = document.getElementById("progressBar");
-    if (!bar) return;
-
-    const update = () => {
-        const doc = document.documentElement;
-        const scrollTop = doc.scrollTop || document.body.scrollTop;
-        const scrollHeight = (doc.scrollHeight || document.body.scrollHeight) - doc.clientHeight;
-        const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-        bar.style.width = `${progress}%`;
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-}
-
-function initBackToTop() {
-    const btn = document.getElementById("backToTop");
-    if (!btn) return;
-
-    const toggle = () => {
-        const y = window.scrollY || document.documentElement.scrollTop;
-        btn.classList.toggle("show", y > 600);
-    };
-
-    toggle();
-    window.addEventListener("scroll", toggle, { passive: true });
-
-    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-}
+const processData = [
+    {
+        phase: '[ PHASE_01_SCOPE ]',
+        title: 'Scope and blueprint',
+        desc: 'We define goals, pages, features, timeline, and handover expectations before production work starts.',
+        items: ['Goals and audience', 'Feature and page map', 'Estimate and milestones'],
+    },
+    {
+        phase: '[ PHASE_02_DESIGN ]',
+        title: 'Interface and content system',
+        desc: 'We map the page flow, visual language, content hierarchy, and interaction patterns before committing production code.',
+        items: ['Information architecture', 'Responsive layout direction', 'Component system'],
+    },
+    {
+        phase: '[ PHASE_03_BUILD ]',
+        title: 'Production implementation',
+        desc: 'The site or system is built with responsive structure, accessibility basics, performance discipline, and clean handover in mind.',
+        items: ['Responsive implementation', 'Forms and integrations', 'Performance pass'],
+    },
+    {
+        phase: '[ PHASE_04_LAUNCH ]',
+        title: 'Deploy and verify',
+        desc: 'We connect deployment, test forms and links, check key mobile views, and make sure the site is ready for real traffic.',
+        items: ['Deployment setup', 'Analytics baseline', 'Launch checks'],
+    },
+    {
+        phase: '[ PHASE_05_HANDOVER ]',
+        title: 'Ownership and next steps',
+        desc: 'You receive the relevant access, code, deployment notes, and clear guidance for future updates or ongoing care.',
+        items: ['Code and asset ownership', 'Documentation notes', 'Optional support path'],
+    },
+];
 
 function initMobileNav() {
-    const toggle = document.getElementById("navToggle");
-    const nav = document.getElementById("primaryNav");
+    const toggle = document.getElementById('navToggle');
+    const nav = document.getElementById('primaryNav');
     if (!toggle || !nav) return;
 
     const close = () => {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open menu");
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
     };
 
-    toggle.addEventListener("click", () => {
-        const isOpen = nav.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", String(isOpen));
-        toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     });
 
-    // close on link click
-    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", close));
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
 
-    // close on escape
-    window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") close();
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') close();
     });
 }
 
-function initTestimonials() {
-    const track = document.getElementById("testiTrack");
-    const prev = document.getElementById("testiPrev");
-    const next = document.getElementById("testiNext");
-    if (!track || !prev || !next) return;
+function initProcessPanel() {
+    const steps = Array.from(document.querySelectorAll('[data-step]'));
+    const panel = document.getElementById('processPanel');
+    const phase = document.getElementById('processPhase');
+    const title = document.getElementById('processTitle');
+    const desc = document.getElementById('processDesc');
+    const list = document.getElementById('processList');
+    if (!steps.length || !panel || !phase || !title || !desc || !list) return;
 
-    const slides = Array.from(track.children);
-    let index = 0;
+    const setStep = (index) => {
+        const data = processData[index];
+        if (!data) return;
 
-    const go = (i) => {
-        index = (i + slides.length) % slides.length;
-        track.style.transform = `translateX(-${index * 100}%)`;
+        steps.forEach((step, stepIndex) => {
+            const active = stepIndex === index;
+            step.classList.toggle('active', active);
+            step.setAttribute('aria-selected', String(active));
+        });
+
+        panel.style.opacity = '0';
+        panel.style.transform = 'translateY(10px)';
+
+        window.setTimeout(() => {
+            phase.textContent = data.phase;
+            title.textContent = data.title;
+            desc.textContent = data.desc;
+            list.replaceChildren(
+                ...data.items.map((item) => {
+                    const element = document.createElement('span');
+                    element.className = 'panel-item';
+                    element.textContent = item;
+                    return element;
+                }),
+            );
+            panel.style.opacity = '1';
+            panel.style.transform = 'none';
+        }, 160);
     };
 
-    prev.addEventListener("click", () => go(index - 1));
-    next.addEventListener("click", () => go(index + 1));
-
-    // optional auto-advance
-    let timer = setInterval(() => go(index + 1), 6500);
-    [prev, next, track].forEach(el => {
-        el.addEventListener("mouseenter", () => clearInterval(timer));
-        el.addEventListener("mouseleave", () => (timer = setInterval(() => go(index + 1), 6500)));
+    steps.forEach((step) => {
+        step.addEventListener('click', () => setStep(Number(step.dataset.step)));
     });
+}
+
+function initScrollReveal() {
+    const targets = document.querySelectorAll('.reveal');
+    if (!targets.length) return;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -60px 0px' },
+    );
+
+    targets.forEach((target) => observer.observe(target));
 }
 
 function initFooterYear() {
-    const y = document.getElementById("year");
-    if (y) y.textContent = String(new Date().getFullYear());
+    const year = document.getElementById('year');
+    if (year) year.textContent = String(new Date().getFullYear());
 }
 
-
-
-function initScrollReveal() {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("active");
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    initTheme();
-
-    document.getElementById("themeToggle")?.addEventListener("click", () => {
-        const current = root.getAttribute("data-theme") || "light";
-        setTheme(current === "light" ? "dark" : "light");
-    });
-
-    initProgressBar();
-    initBackToTop();
+document.addEventListener('DOMContentLoaded', () => {
     initMobileNav();
-    initTestimonials();
+    initProcessPanel();
+    initScrollReveal();
     initFooterYear();
     initForms();
-    initScrollReveal();
 });
