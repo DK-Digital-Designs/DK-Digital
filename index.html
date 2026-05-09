@@ -1,714 +1,537 @@
-﻿<!-- /index.html -->
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DK Digital — Websites and systems for growing businesses</title>
+    <title>DK Digital | Precision websites and business systems</title>
     <meta name="description"
-        content="DK Digital builds premium-quality websites and lightweight systems for small and medium businesses—fast, SEO-ready, and fairly priced." />
+        content="DK Digital designs and builds high-performance websites, landing pages, forms, dashboards, and lightweight systems for growing businesses." />
     <meta name="robots" content="index,follow" />
-    <meta name="theme-color" content="#0b0b0f" />
+    <meta name="theme-color" content="#070807" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="author" content="DK Digital" />
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="DK Digital — Websites and systems for growing businesses" />
+    <meta property="og:title" content="DK Digital | Precision websites and business systems" />
     <meta property="og:description"
-        content="Premium design, fast performance, SEO + analytics included—without inflated agency pricing." />
+        content="Fast websites, clear scopes, direct builder access, and business systems built with engineering discipline." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="images/og.jpg" />
 
-    <!-- Icons -->
     <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png" />
     <link rel="shortcut icon" href="favicon/favicon.ico" type="image/x-icon" />
     <link rel="manifest" href="favicon/site.webmanifest" />
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
 
-
-
-
-    <!-- Critical (tiny) -->
     <style>
         body {
             margin: 0;
-            font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
+            background: #070807;
+            color: #f4f0e8;
+            font-family: "IBM Plex Sans", sans-serif;
         }
 
         .no-js {
             padding: 12px 16px;
-            background: #111;
-            color: #fff;
-            font-size: 14px
+            background: #101417;
+            color: #f4f0e8;
+            font-size: 14px;
         }
     </style>
-
-    <!-- <link rel="stylesheet" href="assets/css/main.css" /> -->
 </head>
 
 <body>
     <noscript>
-        <div class="no-js">This site works best with JavaScript enabled (theme toggle + carousel).</div>
+        <div class="no-js">This site works best with JavaScript enabled for navigation, forms, and scroll effects.</div>
     </noscript>
 
-    <!-- Scroll progress -->
-    <div id="progressBar" aria-hidden="true"></div>
+    <div class="site-bg" aria-hidden="true">
+        <div class="grid-bg"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
 
-    <!-- Header -->
     <header class="site-header">
-        <div class="container header-inner">
-            <a class="brand" href="#top" aria-label="DK Digital home">
-                <span class="brand-mark" aria-hidden="true"></span>
-                <span class="brand-text">DK Digital</span>
-            </a>
+        <a class="logo" href="#top" aria-label="DK Digital home">
+            <span class="logo-mark" aria-hidden="true">DK</span>
+            <span>DK Digital</span>
+        </a>
 
-            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="primaryNav"
-                aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="primaryNav"
+            aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
-            <nav class="nav" id="primaryNav" aria-label="Primary">
-                <div class="nav-item-dropdown">
-                    <a href="#" class="dropdown-toggle">Projects ▾</a>
-                    <div class="dropdown-menu">
-                        <a href="pages/projects.html">All Projects</a>
-                        <a href="pages/projects/goalgetters.html">GoalGetters</a>
-                        <a href="pages/projects/nmd-advisory.html">NMD Advisory</a>
-                        <a href="pages/projects/veloire.html">VELOIRE</a>
-                        <a href="pages/projects/skiip.html">Skiip</a>
-                        <a href="pages/projects/kineticedge.html">Kinetic Edge</a>
-                        <a href="pages/projects/ascend-elite.html">Ascend Elite</a>
-                    </div>
-                </div>
-                <div class="nav-item-dropdown">
-                    <a href="#" class="dropdown-toggle">Learn ▾</a>
-                    <div class="dropdown-menu">
-                        <a href="pages/learn/why-payment-portals.html">Why Payment Portals</a>
-                        <a href="pages/learn/why-contact-forms.html">Why Contact Forms</a>
-                        <a href="pages/learn/why-custom-dashboards.html">Why Dashboards</a>
-                        <a href="pages/learn/why-seo-matters.html">Why SEO Matters</a>
-                    </div>
-                </div>
-                <a href="pages/how-we-work.html">How we work</a>
-                <a href="pages/our-standards.html">Our Standards</a>
-                <a href="pages/team.html">Team</a>
-                <a href="pages/contact.html" class="nav-cta">Contact</a>
-            </nav>
+        <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#pricing">Pricing</a>
+        </nav>
 
-            <div class="header-actions">
-                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
-                    <span class="theme-icon" aria-hidden="true">☾</span>
-                </button>
-            </div>
-        </div>
+        <a class="btn-nav" href="#contact">Start a project</a>
     </header>
 
     <main id="top">
-        <!-- Hero -->
         <section class="hero">
-            <div class="hero-bg" aria-hidden="true"></div>
-            <div class="container hero-inner">
+            <div class="hero-inner">
                 <div class="hero-copy">
-                    <p class="eyebrow">Engineering • Strategy • Impact</p>
-                    <h1>High-performance web systems engineered for business growth.</h1>
-                    <p class="lead">
-                        We build technical assets that help small businesses automate, scale, and capture revenue.
-                        Transparent pricing, engineering excellence, and no digital debt.
+                    <p class="hero-tag">Precision Studio / Direct builder access</p>
+                    <h1 class="hero-h1">Websites and systems built with <em>discipline</em>.</h1>
+                    <p class="hero-sub">
+                        DK Digital designs, builds, and deploys fast websites, landing pages, forms, dashboards, and
+                        lightweight workflows for growing businesses.
                     </p>
                     <div class="hero-actions">
-                        <a href="pages/contact.html" class="btn btn-primary">Start a project</a>
-                        <a href="pages/services-comparison.html" class="btn btn-ghost">View our plans</a>
-                        <a class="btn btn-ghost" href="pages/projects.html">View work</a>
-                    </div>
-
-                    <div class="trust-row" aria-label="Highlights">
-                        <div class="trust-pill"><strong>Quality</strong><span>Modern UI + UX</span></div>
-                        <div class="trust-pill"><strong>Fast</strong><span>Core Web Vitals focus</span></div>
-                        <div class="trust-pill"><strong>Fair</strong><span>No inflated pricing</span></div>
+                        <a class="btn btn-primary" href="#contact">Start a project</a>
+                        <a class="btn btn-ghost" href="#work">View selected work</a>
                     </div>
                 </div>
 
-                <div class="hero-card" aria-label="Snapshot">
-                    <div class="mini-metric">
-                        <span class="k">Typical turnaround</span>
-                        <span class="v">7–21 days</span>
+                <aside class="hero-card" aria-label="Project blueprint example">
+                    <div class="hero-card-head">
+                        <div>
+                            <p class="card-label">Build type</p>
+                            <h2 class="card-title">Growth website</h2>
+                        </div>
+                        <svg class="card-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 3h18v18H3zM3 9h18M9 3v18" />
+                        </svg>
                     </div>
-                    <div class="mini-metric">
-                        <span class="k">Best for</span>
-                        <span class="v">Small & medium businesses</span>
+
+                    <p class="card-meta-key">Core modules</p>
+                    <div class="tags">
+                        <span class="tag">Forms</span>
+                        <span class="tag">SEO</span>
+                        <span class="tag">Analytics</span>
+                        <span class="tag">Responsive UI</span>
                     </div>
-                    <div class="mini-metric">
-                        <span class="k">Deliverables</span>
-                        <span class="v">Design + Build + Deploy</span>
-                    </div>
-                    <div class="mini-note">
-                        <span class="dot" aria-hidden="true"></span>
-                        <span>SEO, performance and analytics included</span>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Services -->
-        <section id="services" class="section reveal">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Services</h2>
-                    <p>Websites, landing pages, and systems—built to fit your business and budget.</p>
-                </div>
-
-                <div class="cards">
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">⚡</div>
-                        <h3>Landing Pages</h3>
-                        <p>High-converting pages for campaigns, products, and lead capture.</p>
-                        <ul class="bullets">
-                            <li>Conversion-focused layout</li>
-                            <li>Mobile-first build</li>
-                            <li>Analytics setup</li>
-                        </ul>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">🧱</div>
-                        <h3>Business Websites</h3>
-                        <p>Modern, fast websites that build trust and generate leads.</p>
-                        <ul class="bullets">
-                            <li>SEO fundamentals</li>
-                            <li>Performance optimization</li>
-                            <li>Clean UI components</li>
-                        </ul>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">🛒</div>
-                        <h3>E-Commerce</h3>
-                        <p>Stores and product flows—simple setups or full custom builds.</p>
-                        <ul class="bullets">
-                            <li>Catalog + product pages</li>
-                            <li>Checkout integration</li>
-                            <li>Admin-friendly management</li>
-                        </ul>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">🧩</div>
-                        <h3>Systems & Dashboards</h3>
-                        <p>Beautiful systems that work—forms, workflows, admin panels, and dashboards.</p>
-                        <ul class="bullets">
-                            <li>Role-based access</li>
-                            <li>Approvals + workflows</li>
-                            <li>Dashboards + reports</li>
-                        </ul>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">📈</div>
-                        <h3>SEO + Performance</h3>
-                        <p>Fix speed and structure issues to improve rankings and UX.</p>
-                        <ul class="bullets">
-                            <li>Core Web Vitals</li>
-                            <li>On-page SEO setup</li>
-                            <li>Image optimization</li>
-                        </ul>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">🛠️</div>
-                        <h3>Ongoing Care</h3>
-                        <p>Optional subscription for updates, monitoring, and improvements.</p>
-                        <ul class="bullets">
-                            <li>Monthly updates</li>
-                            <li>Small changes</li>
-                            <li>Monitoring</li>
-                        </ul>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Process -->
-        <section id="process" class="section section-alt reveal">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Process</h2>
-                    <p>Fast, structured, and transparent from start to launch. <a href="pages/how-we-work.html"
-                            class="learn-more-link">Learn about how we work →</a></p>
-                </div>
-
-                <div class="steps">
-                    <div class="step">
-                        <span class="step-num">01</span>
-                        <h3>Discovery</h3>
-                        <p>Goals, audience, references, and scope locked in.</p>
-                    </div>
-                    <div class="step">
-                        <span class="step-num">02</span>
-                        <h3>Design</h3>
-                        <p>Modern layout + components, built around conversion.</p>
-                    </div>
-                    <div class="step">
-                        <span class="step-num">03</span>
-                        <h3>Build</h3>
-                        <p>Responsive, accessible, and performance-focused implementation.</p>
-                    </div>
-                    <div class="step">
-                        <span class="step-num">04</span>
-                        <h3>Launch</h3>
-                        <p>Optimized artifacts deployed and ready for traffic.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Why Choose Us / Standards -->
-        <section class="section reveal">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Why Engineering Matters</h2>
-                    <p>We don't just "build websites." We engineer technical assets that work for your business.</p>
-                </div>
-
-                <div class="grid-2">
-                    <div class="philosophy-box">
-                        <h3>Our Standards</h3>
-                        <div class="prose">
-                            <p>Every line of code we write follows strict internal standards for performance, security,
-                                and maintainability. We don't use bloated templates or cutting corners.</p>
-                            <ul class="bullets">
-                                <li><strong>Speed First:</strong> Optimized for Core Web Vitals from day one.</li>
-                                <li><strong>No Technical Debt:</strong> Clean, documented, and reusable code.</li>
-                                <li><strong>Business Focused:</strong> Every feature must drive a business outcome.</li>
-                            </ul>
-                            <a href="pages/our-standards.html" class="learn-more-link"
-                                style="margin-top: 1rem; display: inline-block;">View our Full Engineering Standards
-                                →</a>
+                    <div class="card-meta-row">
+                        <div>
+                            <p class="card-meta-key">Handover</p>
+                            <p class="card-meta-val">Code, docs, deploy</p>
+                        </div>
+                        <div>
+                            <p class="card-meta-key">Window</p>
+                            <p class="card-meta-val">7-21 days</p>
                         </div>
                     </div>
-                    <div class="philosophy-box" style="background: var(--bg);">
-                        <h3>Direct Access</h3>
-                        <div class="prose">
-                            <p>You work directly with the engineers building your site. No account managers, no layers
-                                of bureaucracy, just clear technical communication and fast execution.</p>
-                            <ul class="bullets">
-                                <li><strong>Transparent Pricing:</strong> Detailed, itemized quotes.</li>
-                                <li><strong>Direct Slack/Email:</strong> Reach the builders directly.</li>
-                                <li><strong>Ownership:</strong> You own 100% of the code and assets.</li>
-                            </ul>
-                        </div>
+
+                    <div class="card-status">
+                        <span>Scope confirmed before build</span>
+                        <span class="pulse-dot" aria-hidden="true"></span>
                     </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="cred-strip" aria-label="DK Digital commitments">
+            <div class="cred-inner">
+                <span class="cred-item"><span class="cred-dot"></span>Direct builder access</span>
+                <span class="cred-item"><span class="cred-dot"></span>Performance baseline</span>
+                <span class="cred-item"><span class="cred-dot"></span>You own the code</span>
+                <span class="cred-item"><span class="cred-dot"></span>Clear scope</span>
+                <span class="cred-item"><span class="cred-dot"></span>No middlemen</span>
+                <span class="cred-item"><span class="cred-dot"></span>Direct builder access</span>
+                <span class="cred-item"><span class="cred-dot"></span>Performance baseline</span>
+                <span class="cred-item"><span class="cred-dot"></span>You own the code</span>
+                <span class="cred-item"><span class="cred-dot"></span>Clear scope</span>
+                <span class="cred-item"><span class="cred-dot"></span>No middlemen</span>
+            </div>
+        </section>
+
+        <section class="services section" id="services">
+            <div class="section-inner">
+                <div class="section-head reveal">
+                    <p class="section-eyebrow">Strategic capabilities</p>
+                    <h2 class="section-h2">What we build, and how.</h2>
+                </div>
+
+                <div class="services-grid reveal stagger-group">
+                    <article class="svc-card">
+                        <p class="svc-num">01</p>
+                        <h3 class="svc-name">Launch Sites</h3>
+                        <p class="svc-desc">Focused landing pages and small websites for fast, professional market entry.</p>
+                        <div class="svc-meta">
+                            <div>
+                                <p class="svc-meta-k">Best for</p>
+                                <p class="svc-meta-v">New ventures</p>
+                            </div>
+                            <div>
+                                <p class="svc-meta-k">Output</p>
+                                <p class="svc-meta-v">Core site</p>
+                            </div>
+                        </div>
+                        <a class="svc-arrow" href="#pricing" aria-label="View Launch pricing">+</a>
+                    </article>
+
+                    <article class="svc-card">
+                        <p class="svc-num">02</p>
+                        <h3 class="svc-name">Growth Websites</h3>
+                        <p class="svc-desc">Multi-page websites built for trust, lead capture, performance, and SEO structure.</p>
+                        <div class="svc-meta">
+                            <div>
+                                <p class="svc-meta-k">Best for</p>
+                                <p class="svc-meta-v">Established SMEs</p>
+                            </div>
+                            <div>
+                                <p class="svc-meta-k">Output</p>
+                                <p class="svc-meta-v">Site + forms</p>
+                            </div>
+                        </div>
+                        <a class="svc-arrow" href="#pricing" aria-label="View Growth pricing">+</a>
+                    </article>
+
+                    <article class="svc-card">
+                        <p class="svc-num">03</p>
+                        <h3 class="svc-name">Systems & Dashboards</h3>
+                        <p class="svc-desc">Portals, admin views, internal dashboards, and workflows that reduce manual operations.</p>
+                        <div class="svc-meta">
+                            <div>
+                                <p class="svc-meta-k">Best for</p>
+                                <p class="svc-meta-v">Internal ops</p>
+                            </div>
+                            <div>
+                                <p class="svc-meta-k">Output</p>
+                                <p class="svc-meta-v">Custom system</p>
+                            </div>
+                        </div>
+                        <a class="svc-arrow" href="#contact" aria-label="Start a systems project">+</a>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Work -->
-        <section id="work" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Work</h2>
-                    <p>Examples of what we ship. Check out our free demo's for real clients.</p>
+        <section class="work section" id="work">
+            <div class="section-inner">
+                <div class="work-header reveal">
+                    <div>
+                        <p class="section-eyebrow">Portfolio</p>
+                        <h2 class="section-h2">Selected artifacts.</h2>
+                    </div>
+                    <a class="work-log" href="pages/projects.html">View all work</a>
                 </div>
 
-                <div class="work-grid">
-                    <article class="work-card reveal">
-                        <a href="pages/projects/goalgetters.html">
-                            <img src="images/work-1.jpg" alt="GoalGetters website" loading="lazy" />
-                        </a>
-                        <div class="work-content">
-                            <h3>GoalGetters</h3>
-                            <p>Community & motivation platform.</p>
-                            <a href="pages/projects/goalgetters.html" class="work-link">View Case Study →</a>
+                <article class="work-featured reveal">
+                    <a href="pages/projects/goalgetters.html">
+                        <div class="work-img-wrap">
+                            <img src="images/work-1.jpg" alt="GoalGetters website preview" loading="lazy" />
+                            <span class="work-img-overlay"></span>
                         </div>
-                    </article>
-                    <article class="work-card reveal" style="transition-delay: 0.1s">
+                        <div class="work-meta">
+                            <div>
+                                <h3 class="work-title">GoalGetters</h3>
+                                <p class="work-desc">Community and motivation platform shaped around clear content flow and lead capture.</p>
+                            </div>
+                            <div class="work-stack">
+                                <span><strong>Type</strong> Community</span>
+                                <span><strong>Scope</strong> Website</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <div class="work-grid reveal">
+                    <article class="work-thumb">
                         <a href="pages/projects/nmd-advisory.html">
-                            <img src="images/work-2.jpg" alt="NMD Advisory website" loading="lazy" />
+                            <div class="work-thumb-img">
+                                <img src="images/work-2.jpg" alt="NMD Advisory website preview" loading="lazy" />
+                            </div>
+                            <div class="work-thumb-meta">
+                                <h3 class="work-thumb-name">NMD Advisory</h3>
+                                <p class="work-thumb-sub">Financial advisory / professional trust</p>
+                            </div>
                         </a>
-                        <div class="work-content">
-                            <h3>NMD Advisory</h3>
-                            <p>Financial strategy & advisory.</p>
-                            <a href="pages/projects/nmd-advisory.html" class="work-link">View Case Study →</a>
-                        </div>
                     </article>
-                    <article class="work-card reveal" style="transition-delay: 0.2s">
+
+                    <article class="work-thumb">
                         <a href="pages/projects/veloire.html">
-                            <img src="images/work-3.jpg" alt="VELOIRE website" loading="lazy" />
+                            <div class="work-thumb-img">
+                                <img src="images/work-3.jpg" alt="VELOIRE website preview" loading="lazy" />
+                            </div>
+                            <div class="work-thumb-meta">
+                                <h3 class="work-thumb-name">VELOIRE</h3>
+                                <p class="work-thumb-sub">E-commerce / product experience</p>
+                            </div>
                         </a>
-                        <div class="work-content">
-                            <h3>VELOIRE</h3>
-                            <p>Premium fashion e-commerce.</p>
-                            <a href="pages/projects/veloire.html" class="work-link">View Case Study →</a>
-                        </div>
                     </article>
-                    <article class="work-card reveal" style="transition-delay: 0.3s">
-                        <a href="pages/projects/kineticedge.html">
-                            <img src="images/work-4.jpg" alt="Kinetic Edge website" loading="lazy" />
-                        </a>
-                        <div class="work-content">
-                            <h3>Kinetic Edge</h3>
-                            <p>Sports performance & data.</p>
-                            <a href="pages/projects/kineticedge.html" class="work-link">View Case Study →</a>
-                        </div>
-                    </article>
-                    <article class="work-card reveal" style="transition-delay: 0.4s">
-                        <a href="pages/projects/skiip.html">
-                            <img src="images/work-5.jpg" alt="Skiip website" loading="lazy" />
-                        </a>
-                        <div class="work-content">
-                            <h3>Skiip</h3>
-                            <p>Logistics & queue tracking.</p>
-                            <a href="pages/projects/skiip.html" class="work-link">View Case Study →</a>
-                        </div>
-                    </article>
-                    <article class="work-card reveal" style="transition-delay: 0.5s">
-                        <a href="pages/projects/ascend-elite.html">
-                            <img src="images/work-5.jpg" alt="Ascend Elite website" loading="lazy" />
-                        </a>
-                        <div class="work-content">
-                            <h3>Ascend Elite</h3>
-                            <p>Modern lifestyle sportswear.</p>
-                            <a href="pages/projects/ascend-elite.html" class="work-link">View Case Study →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="process section" id="process">
+            <div class="section-inner">
+                <div class="section-head reveal">
+                    <p class="section-eyebrow">Execution path</p>
+                    <h2 class="section-h2">How we work.</h2>
+                </div>
+
+                <div class="process-grid">
+                    <div class="process-steps reveal" role="tablist" aria-label="Project process phases">
+                        <button class="step active" type="button" data-step="0" role="tab" aria-selected="true">
+                            <span class="step-line"></span>
+                            <span class="step-num">01</span>
+                            <span class="step-name">Scope</span>
+                        </button>
+                        <button class="step" type="button" data-step="1" role="tab" aria-selected="false">
+                            <span class="step-line"></span>
+                            <span class="step-num">02</span>
+                            <span class="step-name">Design</span>
+                        </button>
+                        <button class="step" type="button" data-step="2" role="tab" aria-selected="false">
+                            <span class="step-line"></span>
+                            <span class="step-num">03</span>
+                            <span class="step-name">Build</span>
+                        </button>
+                        <button class="step" type="button" data-step="3" role="tab" aria-selected="false">
+                            <span class="step-line"></span>
+                            <span class="step-num">04</span>
+                            <span class="step-name">Launch</span>
+                        </button>
+                        <button class="step" type="button" data-step="4" role="tab" aria-selected="false">
+                            <span class="step-line"></span>
+                            <span class="step-num">05</span>
+                            <span class="step-name">Handover</span>
+                        </button>
+                    </div>
+
+                    <article class="process-panel reveal" id="processPanel" role="tabpanel" aria-live="polite">
+                        <p class="panel-phase" id="processPhase">[ PHASE_01_SCOPE ]</p>
+                        <h3 class="panel-title" id="processTitle">Scope and blueprint</h3>
+                        <p class="panel-desc" id="processDesc">
+                            We define goals, pages, features, timeline, and handover expectations before production work
+                            starts.
+                        </p>
+                        <div class="panel-list" id="processList">
+                            <span class="panel-item">Goals and audience</span>
+                            <span class="panel-item">Feature and page map</span>
+                            <span class="panel-item">Estimate and milestones</span>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Team -->
-        <section id="team" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <h2>The Founders</h2>
-                    <p>Meet the team behind the vision of DK Digital.</p>
-                </div>
-                <div class="team-grid">
-                    <article class="team-card reveal">
-                        <div class="team-image">
-                            <img src="images/dean.png" alt="Dean" loading="lazy" />
-                        </div>
-                        <div class="team-info">
-                            <span class="role">Founder & Lead Dev</span>
-                            <h3>Dean</h3>
-                            <p class="bio">Passionate about building high-performance systems and clean user interfaces.
-                            </p>
-                        </div>
-                    </article>
-                    <article class="team-card reveal" style="transition-delay: 0.1s">
-                        <div class="team-image">
-                            <img src="images/khaya.png" alt="Khaya" loading="lazy" />
-                        </div>
-                        <div class="team-info">
-                            <span class="role">Founder & Strategist</span>
-                            <h3>Khaya</h3>
-                            <p class="bio">Focused on user-centric strategy and business growth for every project.</p>
-                        </div>
-                    </article>
-                </div>
-                <div style="text-align: center; margin-top: 3rem;">
-                    <a href="pages/team.html" class="btn btn-ghost">Meet the full team →</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Testimonials -->
-        <section class="section">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Client Impact</h2>
-                    <p>What our partners say about the technical assets we've built for them.</p>
-                </div>
-
-                <div class="grid-2">
-                    <article class="philosophy-box" style="background: var(--bg-alt);">
-                        <p class="quote">"DK Digital didn't just build us a website; they built a system. Our site loads
-                            in under a second and our lead capture has never been more efficient."</p>
-                        <div class="testimonial-meta"
-                            style="margin-top: 1.5rem; display: flex; align-items: center; gap: 1rem;">
-                            <div style="font-weight: 700;">Sarah M.</div>
-                            <div class="muted" style="font-size: 0.9rem;">Founder, GoalGetters</div>
-                        </div>
-                    </article>
-                    <article class="philosophy-box" style="background: var(--bg-alt);">
-                        <p class="quote">"The level of technical transparency was refreshing. No jargon, just results.
-                            They delivered a high-performance site that reflects our professional status."</p>
-                        <div class="testimonial-meta"
-                            style="margin-top: 1.5rem; display: flex; align-items: center; gap: 1rem;">
-                            <div style="font-weight: 700;">David L.</div>
-                            <div class="muted" style="font-size: 0.9rem;">Partner, NMD Advisory</div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Pricing -->
-        <section id="pricing" class="section section-alt">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Pricing</h2>
-                    <p>Time-based packages. Every build includes baseline SEO, performance and analytics.</p>
-                </div>
-
-                <!-- NOTE: Hour-based disclaimer -->
-                <div class="pricing-note" role="note" aria-label="Pricing note">
-                    <p class="muted">
-                        <strong>Hour-based pricing:</strong> Packages are estimates. Final cost is based on actual hours
-                        worked.
-                        If the work takes fewer hours, you pay less; if it takes more, you may be billed for the extra
-                        time.
-                        Any overage is confirmed with you before additional work continues.
-                    </p>
-                    <p style="margin-top: 1rem; font-weight: 500;">
-                        We offer both <strong>Guided Setup</strong> and <strong>Fully Managed</strong> options.
-                        <a href="pages/how-we-work.html" style="color:var(--brand); text-decoration: underline;">Learn
-                            more
-                            about how we work</a>.
+        <section class="pricing section" id="pricing">
+            <div class="section-inner">
+                <div class="pricing-header reveal">
+                    <p class="section-eyebrow">Investment structures</p>
+                    <h2 class="section-h2">Engineering-first billing.</h2>
+                    <p class="pricing-sub">
+                        Straightforward starting points. Final scope is confirmed before build, and hour-based estimates
+                        are agreed before additional work continues.
                     </p>
                 </div>
 
-                <div class="pricing">
+                <div class="pricing-grid reveal">
                     <article class="price-card">
-                        <h3>Launch (10 hours)</h3>
-                        <p class="price">From R2,000</p>
-                        <p class="muted">Best for a tight, clean info site or landing page.</p>
-                        <ul>
-                            <li>Up to ~10 hours of build time</li>
-                            <li>Static Architecture (Fast & Secure)</li>
-                            <li>SEO & Analytics Baseline</li>
-                            <li>Contact Form Integration</li>
-                        </ul>
-                        <a class="btn btn-ghost" href="pages/contact.html">Request a 10-hour quote</a>
+                        <p class="price-tier">Launch</p>
+                        <p class="price-from">From</p>
+                        <p class="price-amount">R2,000</p>
+                        <p class="price-cadence">About 10 hours</p>
+                        <div class="price-features">
+                            <span class="price-feat">Landing page or tight info site</span>
+                            <span class="price-feat">Mobile-first responsive build</span>
+                            <span class="price-feat">SEO and analytics baseline</span>
+                        </div>
+                        <a class="btn-price" href="#contact">Request launch scope</a>
                     </article>
 
                     <article class="price-card featured">
-                        <div class="badge">Most popular</div>
-                        <h3>Growth (20 hours)</h3>
-                        <p class="price">From R4,000</p>
-                        <p class="muted">More pages + forms and light automation.</p>
-                        <ul>
-                            <li>Up to ~20 hours of build time</li>
-                            <li>Auth + Database Integration</li>
-                            <li>Client Portals & Dashboards</li>
-                            <li>CMS for content management</li>
-                        </ul>
-                        <a class="btn btn-primary" href="pages/contact.html">Request a 20-hour quote</a>
+                        <p class="price-badge">Most requested</p>
+                        <p class="price-tier">Growth</p>
+                        <p class="price-from">From</p>
+                        <p class="price-amount">R4,000</p>
+                        <p class="price-cadence">About 20 hours</p>
+                        <div class="price-features">
+                            <span class="price-feat">Multi-page website structure</span>
+                            <span class="price-feat">Forms and lightweight automation</span>
+                            <span class="price-feat">Performance, SEO, and conversion pass</span>
+                            <span class="price-feat">Clear handover and deployment support</span>
+                        </div>
+                        <a class="btn-price" href="#contact">Request growth scope</a>
                     </article>
 
                     <article class="price-card">
-                        <h3>Scale (40+ hours)</h3>
-                        <p class="price">R8,000+</p>
-                        <p class="muted">Enterprise-grade solutions for complex systems.</p>
-                        <ul>
-                            <li>40+ hours (scoped estimate)</li>
-                            <li>Custom Microservices & APIs</li>
-                            <li>High Compliance & Security</li>
-                            <li>Advanced Scalability</li>
-                            <li>SLA & Dedicated Support</li>
-                        </ul>
-                        <a class="btn btn-ghost" href="pages/contact.html">Request a Scale quote</a>
+                        <p class="price-tier">Scale</p>
+                        <p class="price-from">Scoped from</p>
+                        <p class="price-amount">R8k+</p>
+                        <p class="price-cadence">40+ hours</p>
+                        <div class="price-features">
+                            <span class="price-feat">Dashboards, portals, and custom workflows</span>
+                            <span class="price-feat">Auth, database, and API integrations</span>
+                            <span class="price-feat">Roadmap, milestones, and technical handover</span>
+                        </div>
+                        <a class="btn-price" href="#contact">Request scale scope</a>
                     </article>
                 </div>
             </div>
         </section>
 
-
-        <!-- Testimonials -->
-        <section id="testimonials" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <h2>What clients say</h2>
-                    <p>Short, specific feedback beats long paragraphs.</p>
+        <section class="standards section">
+            <div class="section-inner standards-grid">
+                <div class="reveal">
+                    <p class="section-eyebrow">Build standards</p>
+                    <h2 class="section-h2">What changes when the site is engineered properly.</h2>
                 </div>
-
-                <div class="testi" aria-label="Testimonials">
-                    <button class="testi-btn" id="testiPrev" aria-label="Previous testimonial">‹</button>
-
-                    <div class="testi-frame">
-                        <div class="testi-track" id="testiTrack">
-                            <figure class="testi-card">
-                                <blockquote>“Clean design and the site feels fast. Exactly what we needed.”</blockquote>
-                                <figcaption><strong>Client A</strong> <span class="muted">— Small Business</span>
-                                </figcaption>
-                            </figure>
-                            <figure class="testi-card">
-                                <blockquote>“Quick turnaround, solid communication, and great attention to detail.”
-                                </blockquote>
-                                <figcaption><strong>Client B</strong> <span class="muted">— Personal Brand</span>
-                                </figcaption>
-                            </figure>
-                            <figure class="testi-card">
-                                <blockquote>“Looks premium on mobile. Leads increased after launch.”</blockquote>
-                                <figcaption><strong>Client C</strong> <span class="muted">— Services</span></figcaption>
-                            </figure>
+                <div class="standards-list reveal">
+                    <article class="standard-row">
+                        <span>01</span>
+                        <div>
+                            <h3>Performance before decoration</h3>
+                            <p>Layouts, images, scripts, and interactions are built with speed and responsiveness in mind.</p>
                         </div>
-                    </div>
-
-                    <button class="testi-btn" id="testiNext" aria-label="Next testimonial">›</button>
+                    </article>
+                    <article class="standard-row">
+                        <span>02</span>
+                        <div>
+                            <h3>Ownership after launch</h3>
+                            <p>You receive access, deployment notes, and code ownership instead of being trapped in a black box.</p>
+                        </div>
+                    </article>
+                    <article class="standard-row">
+                        <span>03</span>
+                        <div>
+                            <h3>Scope clarity</h3>
+                            <p>The build starts from agreed deliverables, not vague agency language or hidden assumptions.</p>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- FAQ -->
-        <section id="faq" class="section section-alt">
-            <div class="container">
-                <div class="section-head">
-                    <h2>FAQ</h2>
-                    <p>Clear answers to common questions.</p>
-                </div>
-
-                <div class="faq">
-                    <details>
-                        <summary>What’s included in every package?</summary>
-                        <p>Every build includes mobile responsiveness, basic SEO setup, a performance pass, and
-                            analytics (GA4) so you can track results.</p>
-                    </details>
-                    <details>
-                        <summary>Do you offer a monthly subscription?</summary>
-                        <p>Yes—optional monthly care is available for updates, monitoring, and improvements. It’s not a
-                            payment plan for the build.</p>
-                    </details>
-                    <details>
-                        <summary>How fast can you deliver?</summary>
-                        <p>Brochure sites can be done in 7–10 days. Growth and Custom projects typically take 2–6 weeks
-                            depending on scope and feedback speed.</p>
-                    </details>
-                    <details>
-                        <summary>Do you help with hosting and domains?</summary>
-                        <p>Yes. We can guide you to the right option and help you get everything connected correctly.
-                            Check our <a href="pages/how-we-work.html"
-                                style="color:var(--brand-2); text-decoration:underline;">How we work</a> page for a
-                            detailed breakdown of our Guided vs Fully Managed options.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>Can you work with larger companies?</summary>
-                        <p>Yes. We mainly focus on small and medium businesses, but we can deliver enterprise-grade work
-                            when required.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA -->
-        <section class="section section-cta reveal">
-            <div class="container cta-inner">
-                <h2>Ready to build something properly?</h2>
-                <p>Let's turn your vision into a premium digital experience. Fast, SEO-ready, and built to scale.</p>
-                <div class="cta-actions">
-                    <a class="btn btn-primary" href="#contact">Get a free quote</a>
-                    <a class="btn btn-ghost" href="tel:+27XXXXXXXXX">Call us</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Request a quote</h2>
-                    <p>Tell us what you need. You’ll get a scope + estimate.</p>
+        <section class="contact section" id="contact">
+            <div class="section-inner">
+                <div class="section-head reveal">
+                    <p class="section-eyebrow">Initialize</p>
+                    <h2 class="section-h2">Tell us what needs to work better.</h2>
                 </div>
 
                 <div class="contact-grid">
-                    <form class="contact-form" autocomplete="on">
-                        <label>
-                            <span>Name</span>
-                            <input type="text" name="name" placeholder="Your name" required />
-                        </label>
+                    <form class="contact-form reveal" autocomplete="on">
+                        <p class="contact-sub">Send the goal, current problem, and what you need built. We will respond
+                            with the clearest next step.</p>
 
-                        <label>
-                            <span>Email</span>
-                            <input type="email" name="email" placeholder="you@example.com" required />
-                        </label>
+                        <div class="form-row">
+                            <label class="form-field">
+                                <span>Client name</span>
+                                <input type="text" name="name" placeholder="Your name" required />
+                            </label>
 
-                        <label>
-                            <span>What do you need?</span>
-                            <select name="service" required>
-                                <option value="" selected disabled>Select a package</option>
-                                <option>Brochure</option>
-                                <option>Growth</option>
-                                <option>Custom</option>
-                                <option>Ongoing Monthly Care</option>
-                            </select>
-                        </label>
+                            <label class="form-field">
+                                <span>Email channel</span>
+                                <input type="email" name="email" placeholder="email@address.com" required />
+                            </label>
+                        </div>
 
-                        <label class="full">
-                            <span>Message</span>
-                            <textarea name="message" rows="6"
-                                placeholder="Briefly describe the project, timeline, and any links..."
+                        <label class="form-field">
+                            <span>Project brief</span>
+                            <textarea name="message" rows="4" placeholder="Briefly describe the goal or current problem"
                                 required></textarea>
                         </label>
 
-                        <!-- Bot Prevention -->
+                        <div class="form-row">
+                            <label class="form-field">
+                                <span>Budget tier</span>
+                                <select name="budget" required>
+                                    <option value="" selected disabled>Select range</option>
+                                    <option>R2k - R10k</option>
+                                    <option>R10k - R25k</option>
+                                    <option>R25k+</option>
+                                    <option>Not sure yet</option>
+                                </select>
+                            </label>
+
+                            <label class="form-field">
+                                <span>Timeline</span>
+                                <select name="timeline" required>
+                                    <option value="" selected disabled>Select timeline</option>
+                                    <option>ASAP</option>
+                                    <option>1-3 months</option>
+                                    <option>Flexible</option>
+                                </select>
+                            </label>
+                        </div>
+
                         <div class="vh">
                             <label for="website_sync">Leave this field blank</label>
                             <input type="text" name="website_sync" id="website_sync" tabindex="-1" autocomplete="off" />
                         </div>
 
-
-                        <button type="submit" class="btn btn-primary">Send Message</button>
+                        <button class="btn-submit" type="submit">
+                            Initialize project
+                            <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
                     </form>
 
-                    <aside class="contact-side">
-                        <div class="side-card">
-                            <h3>What to include</h3>
-                            <ul class="bullets">
-                                <li>Business type + goal</li>
-                                <li>Pages/sections you want</li>
-                                <li>Examples you like</li>
-                                <li>Deadline (if any)</li>
-                            </ul>
-                        </div>
-
-                        <div class="side-card">
-                            <h3>Contact</h3>
-                            <p class="muted">Direct reach out:</p>
-                            <p><strong>Email:</strong> <a href="mailto:hello@dkdigital.co.za">hello@dkdigital.co.za</a>
-                            </p>
-                            <p><strong>Location:</strong> South Africa</p>
+                    <aside class="onboard-panel reveal">
+                        <h3 class="onboard-title"><span class="onboard-dot"></span>Onboarding flow</h3>
+                        <div class="onboard-steps">
+                            <span class="onboard-line" aria-hidden="true"></span>
+                            <div class="onboard-step">
+                                <span class="onboard-num">01</span>
+                                <div>
+                                    <h4>Review</h4>
+                                    <p>We review your submission and identify the clearest next step.</p>
+                                </div>
+                            </div>
+                            <div class="onboard-step">
+                                <span class="onboard-num">02</span>
+                                <div>
+                                    <h4>Scope lock</h4>
+                                    <p>Direct consultation to finalize deliverables, estimate, and timeline.</p>
+                                </div>
+                            </div>
+                            <div class="onboard-step">
+                                <span class="onboard-num">03</span>
+                                <div>
+                                    <h4>Build start</h4>
+                                    <p>Design and implementation starts from a confirmed project blueprint.</p>
+                                </div>
+                            </div>
                         </div>
                     </aside>
                 </div>
             </div>
-            </div>
         </section>
-
-        <!-- Back to top -->
-        <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
-        <div class="container footer-inner">
-            <div class="footer-left">
-                <div class="brand brand-footer">
-                    <span class="brand-mark" aria-hidden="true"></span>
-                    <span class="brand-text">DK Digital</span>
+        <div class="footer-inner">
+            <div>
+                <a class="footer-logo" href="#top">DK Digital</a>
+                <p class="footer-tagline">Specialist web studio for high-performance websites and business systems.</p>
+            </div>
+            <div>
+                <p class="footer-col-label">Navigation</p>
+                <div class="footer-links">
+                    <a href="#work">Work</a>
+                    <a href="#services">Services</a>
+                    <a href="#process">Process</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="pages/contact.html">Contact</a>
                 </div>
-                <p class="muted">Websites and systems that look great and work.</p>
             </div>
-
-            <div class="footer-links" aria-label="Footer links">
-                <a href="#services">Services</a>
-                <a href="pages/projects.html">Work</a>
-                <a href="#pricing">Pricing</a>
-                <a href="pages/how-we-work.html">How we work</a>
-                <a href="pages/team.html">Team</a>
-                <a href="pages/our-standards.html">Standards</a>
-                <a href="pages/learn/why-seo-matters.html">Learn</a>
-                <a href="pages/contact.html">Contact</a>
+            <div class="footer-copy">
+                <p>© <span id="year"></span> DK Digital.</p>
+                <p>Engineering discipline.</p>
+                <p>Precision executed.</p>
             </div>
-
-            <div class="footer-right">
-                <p class="muted">© <span id="year"></span> DK Digital</p>
-            </div>
+        </div>
     </footer>
 
     <script type="module" src="./src/main.js"></script>

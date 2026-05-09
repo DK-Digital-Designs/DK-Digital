@@ -53,8 +53,6 @@ export function initForms() {
 
                 // Determine table based on form presence or id
                 // Default to 'enquiries'
-                const table = form.id === 'contactForm' ? 'enquiries' : 'enquiries';
-
                 const { error } = await supabase
                     .from('enquiries')
                     .insert([submissionData]);
@@ -92,18 +90,6 @@ function showFeedback(form, message, type) {
     const feedback = document.createElement('div');
     feedback.className = `form-feedback feedback-${type}`;
     feedback.innerText = message;
-
-    // Simple styling
-    Object.assign(feedback.style, {
-        padding: '1rem',
-        marginTop: '1rem',
-        borderRadius: '4px',
-        textAlign: 'center',
-        fontWeight: '500',
-        backgroundColor: type === 'success' ? '#def7ec' : '#fde8e8',
-        color: type === 'success' ? '#03543f' : '#9b1c1c',
-        border: `1px solid ${type === 'success' ? '#84e1bc' : '#f8b4b4'}`
-    });
 
     form.appendChild(feedback);
 
