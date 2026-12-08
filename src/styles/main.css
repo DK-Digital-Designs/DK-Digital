@@ -96,12 +96,12 @@ textarea {
     overflow: hidden;
 }
 
+/* ponytail: grid + orbs dialled down rather than deleted — they read as texture now, not sci-fi HUD */
 .grid-bg {
     background-image:
-        linear-gradient(rgba(244, 240, 232, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(244, 240, 232, 0.025) 1px, transparent 1px);
+        linear-gradient(rgba(244, 240, 232, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 240, 232, 0.012) 1px, transparent 1px);
     background-size: 52px 52px;
-    animation: grid-drift 28s linear infinite;
 }
 
 .orb {
@@ -113,7 +113,7 @@ textarea {
 .orb-1 {
     width: 600px;
     height: 600px;
-    background: rgba(92, 218, 199, 0.12);
+    background: rgba(92, 218, 199, 0.07);
     top: -120px;
     left: auto;
     right: -100px;
@@ -122,7 +122,7 @@ textarea {
 .orb-2 {
     width: 420px;
     height: 420px;
-    background: rgba(251, 186, 101, 0.08);
+    background: rgba(251, 186, 101, 0.05);
     top: auto;
     right: auto;
     bottom: 10%;
@@ -133,7 +133,7 @@ textarea {
 .orb-3 {
     width: 280px;
     height: 280px;
-    background: rgba(140, 255, 236, 0.06);
+    background: rgba(140, 255, 236, 0.035);
     top: 55%;
     right: 20%;
     bottom: auto;
@@ -329,12 +329,10 @@ main,
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    margin: 0 0 2.5rem;
+    margin: 0 0 2rem;
     color: var(--primary);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
     animation: fade-up 800ms var(--ease-out) 100ms both;
 }
 
@@ -346,10 +344,10 @@ main,
 }
 
 .hero-h1 {
-    max-width: 11ch;
-    margin: 0 0 2.5rem;
+    max-width: 15ch;
+    margin: 0 0 2rem;
     font-family: var(--font-display);
-    font-size: clamp(3.2rem, 7vw, 5.8rem);
+    font-size: clamp(2.9rem, 6vw, 5rem);
     font-weight: 700;
     line-height: 1.03;
     letter-spacing: -0.035em;
@@ -415,26 +413,29 @@ main,
     transform: translateY(-8px);
 }
 
-.hero-card::before,
-.hero-card::after {
-    content: "";
-    position: absolute;
-    width: 28px;
-    height: 28px;
+.founders-photos {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
 }
 
-.hero-card::before {
-    top: -10px;
-    left: -10px;
-    border-top: 2px solid var(--primary);
-    border-left: 2px solid var(--primary);
+.founders-photos img {
+    width: 88px;
+    height: 88px;
+    border-radius: 999px;
+    border: 2px solid var(--surface-mid);
+    object-fit: cover;
 }
 
-.hero-card::after {
-    right: -10px;
-    bottom: -10px;
-    border-right: 2px solid var(--primary);
-    border-bottom: 2px solid var(--primary);
+.founders-photos img + img {
+    margin-left: -22px;
+}
+
+.founders-blurb {
+    margin: 0.75rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.65;
 }
 
 .hero-card-head {
@@ -501,14 +502,14 @@ main,
 .card-meta-key {
     color: var(--text-faint);
     opacity: 1;
-    font-size: 0.6rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
 }
 
 .card-meta-val {
     margin: 0;
     color: var(--text-primary);
-    font-size: 0.78rem;
-    text-transform: uppercase;
+    font-size: 0.92rem;
 }
 
 .card-status {
@@ -520,10 +521,7 @@ main,
     padding-top: 1.25rem;
     border-top: 1px solid var(--line);
     color: var(--secondary);
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-size: 0.85rem;
 }
 
 .pulse-dot {
@@ -561,9 +559,9 @@ main,
     align-items: center;
     gap: 0.6rem;
     color: var(--text-muted);
-    font-size: 0.65rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
 }
 
 .cred-dot {
@@ -586,11 +584,10 @@ main,
     display: flex;
     align-items: center;
     gap: 1rem;
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.25rem;
     color: var(--primary);
-    font-size: 0.68rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
 }
 
 .section-eyebrow::after {
@@ -739,6 +736,14 @@ main,
     margin-bottom: 5rem;
 }
 
+.work-note {
+    max-width: 58ch;
+    margin: 1.5rem 0 0;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
 .work-log {
     color: var(--text-faint);
     font-size: 0.65rem;
@@ -815,17 +820,17 @@ main,
     display: flex;
     gap: 2rem;
     color: var(--text-primary);
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-size: 0.88rem;
 }
 
 .work-stack strong {
     display: block;
     margin-bottom: 0.3rem;
     color: var(--primary);
-    font-size: 0.58rem;
+    font-size: 0.68rem;
     font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 .work-grid {
@@ -866,10 +871,8 @@ main,
 
 .work-thumb-sub {
     margin: 0;
-    color: var(--text-faint);
-    font-size: 0.6rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    color: var(--text-muted);
+    font-size: 0.9rem;
 }
 
 .process-grid {
@@ -927,9 +930,8 @@ main,
 }
 
 .step-name {
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
 }
 
 .step.active .step-num,
@@ -968,11 +970,10 @@ main,
 }
 
 .panel-phase {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1rem;
     color: var(--primary);
-    font-size: 0.62rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
 }
 
 .panel-title {
@@ -1000,9 +1001,7 @@ main,
     align-items: center;
     gap: 1rem;
     color: var(--text-primary);
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.95rem;
 }
 
 .panel-item::before {
@@ -1243,11 +1242,10 @@ main,
 
 .form-field span {
     display: block;
-    margin-bottom: 0.75rem;
-    color: var(--text-faint);
-    font-size: 0.6rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    letter-spacing: 0.01em;
     transition: color 300ms ease;
 }
 
